@@ -1,428 +1,254 @@
-// ==========================================
 // FIXPOINT - MAIN JAVASCRIPT
-// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotion = () => motionQuery.matches;
+    const scrollBehavior = () => (reducedMotion() ? "auto" : "smooth");
 
+    // 1. Scroll reveal
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.05 });
 
-// ==========================================
-// 1. SCROLL REVEAL
-// ==========================================
+        document.querySelectorAll("main section").forEach((section) => {
+            section.classList.add("reveal");
+            observer.observe(section);
+        });
+    }
 
-const sections = document.querySelectorAll("main section");
+    // 2. Navbar scroll effect
+    const navbar = document.querySelector(".navbar");
+    if (navbar) {
+        window.addEventListener("scroll", () => {
+            navbar.classList.toggle("scrolled", window.scrollY > 50);
+        }, { passive: true });
+    }
 
-const observer = new IntersectionObserver((entries) => {
+    // 3. Mobile navigation and active links
+    const menuToggle = document.querySelector("#menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    const links = document.querySelectorAll(".nav-link");
 
-    entries.forEach((entry) => {
+    function setMenu(open) {
+        if (!menuToggle || !navLinks) return;
+        navLinks.classList.toggle("menu-open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label",
+            open ? "Close navigation menu" : "Open navigation menu");
+    }
 
-        if (entry.isIntersecting) {
+    menuToggle?.addEventListener("click", () => {
+        setMenu(!navLinks?.classList.contains("menu-open"));
+    });
 
-            entry.target.classList.add("visible");
+    links.forEach((link) => {
+        link.addEventListener("click", () => {
+            links.forEach((item) => {
+                item.classList.toggle("active", item === link);
+                item.removeAttribute("aria-current");
+            });
+            link.setAttribute("aria-current", "location");
+            setMenu(false);
+        });
+    });
 
-            observer.unobserve(entry.target);
+    // 4. Service search
+    const searchToggle = document.querySelector("#search-toggle");
+    const searchBox = document.querySelector(".search-box");
+    const searchInput = document.querySelector("#site-search");
+    const cards = document.querySelectorAll(".service-card");
 
+    function filterServices(query) {
+        const term = query.trim().toLowerCase();
+        cards.forEach((card) => {
+            card.style.display =
+                card.textContent.toLowerCase().includes(term) ? "" : "none";
+        });
+    }
+
+    function setSearch(open) {
+        if (!searchToggle || !searchBox || !searchInput) return;
+        searchBox.classList.toggle("open", open);
+        searchToggle.setAttribute("aria-expanded", String(open));
+        searchToggle.setAttribute("aria-label", open ? "Close search" : "Open search");
+        if (open) {
+            searchInput.focus();
+        } else {
+            searchInput.value = "";
+            filterServices("");
         }
-
-    });
-
-}, {
-    threshold: 0.15
-});
-
-sections.forEach((section) => {
-
-    section.classList.add("reveal");
-
-    observer.observe(section);
-
-});
-
-
-// ==========================================
-// 2. NAVBAR SCROLL EFFECT
-// ==========================================
-
-const navbar = document.querySelector(".navbar");
-
-window.addEventListener("scroll", () => {
-
-    navbar.classList.toggle("scrolled", window.scrollY > 50);
-
-});
-
-
-// ==========================================
-// 3. MOBILE NAVIGATION
-// ==========================================
-
-const menuToggle = document.querySelector("#menu-toggle");
-const navLinks = document.querySelector(".nav-links");
-
-menuToggle.addEventListener("click", () => {
-
-    const isOpen = navLinks.classList.toggle("menu-open");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-
-});
-
-document.querySelectorAll(".nav-link").forEach((link) => {
-
-    link.addEventListener("click", () => {
-
-        navLinks.classList.remove("menu-open");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-
-    });
-
-});
-
-
-// ==========================================
-// 4. SEARCH ELEMENTS
-// ==========================================
-
-const searchToggle = document.querySelector("#search-toggle");
-const searchBox = document.querySelector(".search-box");
-const searchInput = document.querySelector("#site-search");
-const serviceCards = document.querySelectorAll(".service-card");
-
-
-// ==========================================
-// 5. SEARCH FUNCTION
-// ==========================================
-
-function filterServices(query) {
-
-    serviceCards.forEach((card) => {
-
-        const serviceName = card.textContent.toLowerCase();
-        const searchTerm = query.toLowerCase();
-
-        card.style.display = serviceName.includes(searchTerm)
-            ? ""
-            : "none";
-
-    });
-
-}
-
-
-// ==========================================
-// 6. SEARCH BUTTON INTERACTION
-// ==========================================
-
-searchToggle.addEventListener("click", () => {
-
-    const isOpen = searchBox.classList.toggle("open");
-
-    if (isOpen) {
-
-        searchInput.focus();
-
-        searchToggle.setAttribute("aria-label", "Close search");
-
-    } else {
-
-        searchInput.value = "";
-
-        filterServices("");
-
-        searchToggle.setAttribute("aria-label", "Open search");
-
     }
 
-});
+    searchToggle?.setAttribute("aria-expanded", "false");
+    searchToggle?.addEventListener("click", () => {
+        setSearch(!searchBox?.classList.contains("open"));
+    });
+    searchInput?.addEventListener("input", () => filterServices(searchInput.value));
 
+    // 5. Escape closes whatever is open
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        if (navLinks?.classList.contains("menu-open")) {
+            setMenu(false);
+            menuToggle?.focus();
+        }
+        if (searchBox?.classList.contains("open")) {
+            setSearch(false);
+            searchToggle?.focus();
+        }
+    });
 
-// ==========================================
-// 7. SEARCH INPUT
-// ==========================================
-
-searchInput.addEventListener("input", () => {
-
-    filterServices(searchInput.value.trim());
-
-});
-
-
-// ==========================================
-// 8. CLOSE SEARCH WITH ESCAPE
-// ==========================================
-
-document.addEventListener("keydown", (event) => {
-
-    if (event.key === "Escape") {
-
-        searchBox.classList.remove("open");
-
-        searchInput.value = "";
-
-        filterServices("");
-
-        searchToggle.setAttribute("aria-label", "Open search");
-
-    }
-
-});
-
-
-// ==========================================
-// 9. ACTIVE NAVIGATION LINK
-// ==========================================
-
-const navLinksList = document.querySelectorAll(".nav-link");
-
-navLinksList.forEach((link) => {
-
-    link.addEventListener("click", () => {
-
-        navLinksList.forEach((item) => {
-
-            item.classList.remove("active");
-
+    // 6. Magnetic buttons
+    document.querySelectorAll(".primary-button, .nav-button, .secondary-button")
+        .forEach((button) => {
+            button.addEventListener("pointermove", (event) => {
+                if (event.pointerType !== "mouse" || reducedMotion()) return;
+                const rect = button.getBoundingClientRect();
+                const x = event.clientX - (rect.left + rect.width / 2);
+                const y = event.clientY - (rect.top + rect.height / 2);
+                button.style.translate = `${x * 0.15}px ${y * 0.15 - 3}px`;
+            });
+            button.addEventListener("pointerleave", () => {
+                button.style.translate = "";
+            });
         });
 
-        link.classList.add("active");
-
+    // 7. Service card tilt
+    cards.forEach((card) => {
+        const setTilt = (x, y) => {
+            card.style.setProperty("--tilt-x", `${x}deg`);
+            card.style.setProperty("--tilt-y", `${y}deg`);
+        };
+        card.addEventListener("pointermove", (event) => {
+            if (event.pointerType !== "mouse" || reducedMotion()) return;
+            const rect = card.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            setTilt(y * -10, x * 10);
+        });
+        card.addEventListener("pointerleave", () => setTilt(0, 0));
     });
 
-});
-
-
-// ==========================================
-// 10. MAGNETIC BUTTON EFFECT
-// ==========================================
-
-const magneticButtons = document.querySelectorAll(
-    ".primary-button, .nav-button, .secondary-button"
-);
-
-magneticButtons.forEach((button) => {
-
-    button.addEventListener("pointermove", (event) => {
-
-        if (event.pointerType !== "mouse") return;
-
-        const rect = button.getBoundingClientRect();
-
-        const x = event.clientX - (rect.left + rect.width / 2);
-        const y = event.clientY - (rect.top + rect.height / 2);
-
-        button.style.translate =
-            `${x * 0.15}px ${y * 0.15 - 3}px`;
-
-    });
-
-    button.addEventListener("pointerleave", () => {
-
-        button.style.translate = "";
-
-    });
-
-});
-
-
-// ==========================================
-// 11. 3D SERVICE CARD TILT
-// ==========================================
-
-const tiltCards = document.querySelectorAll(".service-card");
-
-tiltCards.forEach((card) => {
-
-    card.addEventListener("pointermove", (event) => {
-
-        if (event.pointerType !== "mouse") return;
-
-        const rect = card.getBoundingClientRect();
-
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((centerY - y) / centerY) * 5;
-        const rotateY = ((x - centerX) / centerX) * 5;
-
-        card.style.setProperty("--tilt-x", `${rotateX}deg`);
-        card.style.setProperty("--tilt-y", `${rotateY}deg`);
-
-    });
-
-    card.addEventListener("pointerleave", () => {
-
-        card.style.setProperty("--tilt-x", "0deg");
-        card.style.setProperty("--tilt-y", "0deg");
-
-    });
-
-});
-
-
-// ==========================================
-// 12. SMOOTH BOOKING NAVIGATION
-// ==========================================
-
-document.querySelector(".hero .primary-button").addEventListener("click", (event) => {
-
-    event.preventDefault();
-    const submitButton = bookingForm.querySelector(
-    'button[type="submit"]'
-);
-
-submitButton.disabled = true;
-submitButton.textContent = "Processing...";
-
-    document.querySelector("#contact").scrollIntoView({
-        behavior: "smooth"
-    });
-
-});
-
-
-// ==========================================
-// 13. REPAIR BOOKING FORM
-// ==========================================
-
-const bookingForm = document.querySelector("#booking-form");
-
-if (bookingForm) {
-
-    bookingForm.addEventListener("submit", (event) => {
-
+    // 8. Hero button scrolls to the booking section
+    const contact = document.querySelector("#contact");
+    document.querySelector(".hero .primary-button")?.addEventListener("click", (event) => {
+        if (!contact) return;
         event.preventDefault();
+        contact.scrollIntoView({ behavior: scrollBehavior() });
+        contact.setAttribute("tabindex", "-1");
+        contact.focus({ preventScroll: true });
+    });
 
-        // GET FORM DETAILS
+    // 9. Success animation
+    let removeTimer;
 
-        const customerName =
-            document.querySelector("#customer-name").value.trim();
+    function showSuccess() {
+        clearTimeout(removeTimer);
+        document.querySelector(".success-overlay")?.remove();
 
-        const phone =
-            document.querySelector("#customer-phone").value.trim();
+        const overlay = document.createElement("div");
+        overlay.className = "success-overlay";
+        overlay.setAttribute("aria-hidden", "true");
+        overlay.innerHTML = `
+            <div class="success-badge">
+                <span class="ripple"></span>
+                <span class="ripple"></span>
+                <span class="ripple"></span>
+                <div class="success-check">
+                    <svg viewBox="0 0 52 52">
+                        <path pathLength="100" d="M14 27 L23 36 L39 17"></path>
+                    </svg>
+                </div>
+            </div>`;
 
-        const deviceType =
-            document.querySelector("#device-type").value;
+        // Remove when the CSS fade-out ends (the last animation)
+        overlay.addEventListener("animationend", (event) => {
+            if (event.animationName === "overlayOut") overlay.remove();
+        });
+        document.body.appendChild(overlay);
 
-        const deviceModel =
-            document.querySelector("#device-model").value.trim();
+        // Reduced motion has no animation; otherwise this is only a safety net
+        removeTimer = setTimeout(() => overlay.remove(), reducedMotion() ? 1800 : 4500);
+    }
 
-        const problem =
-            document.querySelector("#problem-description").value.trim();
+    // 10. Booking form (demo only: nothing is sent or stored)
+    const form = document.querySelector("#booking-form");
+    const message = document.querySelector("#form-message");
+    const fields = ["#customer-name", "#customer-phone", "#device-type",
+        "#device-model", "#problem-description"]
+        .map((selector) => document.querySelector(selector));
 
-        const formMessage =
-            document.querySelector("#form-message");
+    if (!form || !message || fields.includes(null)) return;
 
+    // textContent is used, so user input is never treated as HTML
+    function addElement(parent, tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text) element.textContent = text;
+        parent.appendChild(element);
+        return element;
+    }
 
-        // VALIDATE PHONE NUMBER
+    function showError(text, field) {
+        message.className = "form-message error";
+        message.textContent = text;
+        field.focus();
+    }
 
-        if (!/^[0-9]{10}$/.test(phone)) {
+    const submitButton = form.querySelector('[type="submit"]');
+    const buttonText = submitButton.textContent;
 
-            formMessage.className = "form-message error";
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (submitButton.disabled) return; // already submitting
 
-            formMessage.textContent =
-                "Please enter a valid 10-digit phone number.";
-
+        const values = fields.map((field) => field.value.trim());
+        const emptyIndex = values.indexOf("");
+        if (emptyIndex !== -1) {
+            showError("Please fill in every field.", fields[emptyIndex]);
+            return;
+        }
+        if (!/^[0-9]{10}$/.test(values[1])) {
+            showError("Please enter a valid 10-digit phone number.", fields[1]);
             return;
         }
 
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+        message.textContent = "";
 
-        // CREATE ANIMATED SUCCESS TICK
-
-        const successOverlay = document.createElement("div");
-
-        successOverlay.className = "success-overlay";
-
-        successOverlay.innerHTML = `
-            <div class="success-check">
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                    <path d="M14 27 L23 36 L39 17"></path>
-                </svg>
-            </div>
-        `;
-
-        document.body.appendChild(successOverlay);
-
-        setTimeout(() => {
-            successOverlay.remove();
-        }, 1600);
-
-
-        // SHOW COMPLETE CONFIRMATION
-
-        const escapeHTML = (value) =>
-            value.replace(/[&<>"']/g, (char) => ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            })[char]);
-
-        formMessage.className = "form-message success";
-
-        formMessage.innerHTML = `
-            <div class="confirmation-icon">✓</div>
-
-            <div class="confirmation-title">
-                Repair Request Confirmed!
-            </div>
-
-            <p class="confirmation-text">
-                Thank you, ${escapeHTML(customerName)}.
-                Your repair request details have been submitted
-                successfully on this demo page.
-            </p>
-
-            <h3 class="confirmation-details-heading">
-                Submission Summary
-            </h3>
-
-            <div class="confirmation-details">
-
-                <p><strong>Customer Name:</strong>
-                ${escapeHTML(customerName)}</p>
-
-                <p><strong>Phone Number:</strong>
-                ${escapeHTML(phone)}</p>
-
-                <p><strong>Device Type:</strong>
-                ${escapeHTML(deviceType)}</p>
-
-                <p><strong>Device Model:</strong>
-                ${escapeHTML(deviceModel)}</p>
-
-                <p><strong>Reported Problem:</strong>
-                ${escapeHTML(problem)}</p>
-
-            </div>
-
-            <p class="confirmation-note">
-                Please note: This is a demo website.
-                Your information has not been sent to an actual
-                repair shop or stored on a server.
-            </p>
-        `;
-
-
-        // RESET FORM
-
-        bookingForm.reset();
-        submitButton.disabled = false;
-submitButton.textContent = "Submit Repair Request";
-
-        formMessage.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
-
+        // Short simulated delay so the loading state is visible (demo only)
+        setTimeout(() => showConfirmation(values), 800);
     });
 
-}
+    function showConfirmation(values) {
+        message.className = "form-message success";
+        message.textContent = "";
+        addElement(message, "div", "confirmation-icon", "✓").setAttribute("aria-hidden", "true");
+        addElement(message, "div", "confirmation-title", "Demo Request Preview");
+        addElement(message, "p", "confirmation-text",
+            `Thank you, ${values[0]}. This preview was created in your browser.`);
+        addElement(message, "h3", "confirmation-details-heading", "Demo Submission Summary");
+
+        const details = addElement(message, "div", "confirmation-details");
+        ["Customer Name", "Phone Number", "Device Type", "Device Model", "Reported Problem"]
+            .forEach((label, index) => {
+                const row = addElement(details, "p");
+                addElement(row, "strong", "", `${label}: `);
+                row.append(values[index]);
+            });
+
+        addElement(message, "p", "confirmation-note",
+            "Demo only: no real booking was created. Your information was not sent to a repair shop or stored on a server.");
+
+        showSuccess();
+        form.reset();
+        submitButton.disabled = false;
+        submitButton.textContent = buttonText;
+        message.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
+    }
+});
