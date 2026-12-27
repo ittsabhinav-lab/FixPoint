@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FixPoint | Professional Mobile Repair</title>
+
+    <meta name="description" content="Professional smartphone and electronic device repair services at FixPoint.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <nav class="navbar">
+
+    <a href="#home" class="logo">
+        Fix<span>Point.</span>
+    </a>
+
+    <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#about" class="nav-link">About Us</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+
+    <div class="search-box">
+
+        <input
+            type="search"
+            id="site-search"
+            placeholder="Search services..."
+            aria-label="Search services"
+        >
+
+        <button
+            id="search-toggle"
+            type="button"
+            aria-label="Open search"
+        >
+            🔍
+        </button>
+
+    </div>
+
+        <a href="#contact" class="nav-button">
+            Book a Repair
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+</nav>
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="hero-tag">YOUR TRUSTED REPAIR PARTNER</p>
+
+                <h1>Your Device Deserves a Second Life.</h1>
+
+                <p class="hero-description">
+                    Professional smartphone repairs.
+                    Transparent service. Reliable solutions.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#contact" class="primary-button">Book a Repair</a>
+                    <a href="#services" class="secondary-button">Explore Services</a>
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+                <!-- We will add the repair image here later -->
+            </div>
+
+        </section>
+
+
+        <!-- TRUST SECTION -->
+        <section class="trust-section">
+
+            <div>
+                <h3>Quality Repairs</h3>
+                <p>Careful attention to every repair.</p>
+            </div>
+
+            <div>
+                <h3>Transparent Pricing</h3>
+                <p>Clear communication about costs.</p>
+            </div>
+
+            <div>
+                <h3>Reliable Service</h3>
+                <p>Service you can count on.</p>
+            </div>
+
+        </section>
+
+
+        <!-- SERVICES SECTION -->
+        <section class="services" id="services">
+
+            <p class="section-tag">WHAT WE REPAIR</p>
+
+            <h2>Expert Care for Your Devices.</h2>
+
+            <p>Explore our range of repair services.</p>
+
+            <div class="service-container">
+
+                <div class="service-card">
+                    <h3>Screen Repair</h3>
+                    <p>Solutions for damaged or unresponsive screens.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Battery Replacement</h3>
+                    <p>Help with battery performance and replacement.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Charging Issues</h3>
+                    <p>Solutions for charging and connection problems.</p>
+                </div>
+
+                <div class="service-card">
+                    <h3>Software Support</h3>
+                    <p>Help with common software-related problems.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about" id="about">
+
+            <div class="about-image">
+                <!-- Workshop image will go here -->
+            </div>
+
+            <div class="about-content">
+
+                <p class="section-tag">ABOUT FIXPOINT</p>
+
+                <h2>Technology Should Make Life Easier.</h2>
+
+                <p>
+                    At FixPoint, our goal is to make device repairs
+                    simple, convenient and dependable.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="how-it-works">
+
+            <p class="section-tag">SIMPLE PROCESS</p>
+
+            <h2>Getting Your Device Fixed Is Easy.</h2>
+
+            <div class="steps-container">
+
+                <div class="step">
+                    <h3>01. Book</h3>
+                    <p>Tell us about your device and its issue.</p>
+                </div>
+
+                <div class="step">
+                    <h3>02. Repair</h3>
+                    <p>Get your device checked and repaired.</p>
+                </div>
+
+                <div class="step">
+                    <h3>03. Collect</h3>
+                    <p>Collect your device once the repair is complete.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+       <!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+
+    <p class="section-tag">BOOK A REPAIR</p>
+
+    <h2>Let's Fix Your Device.</h2>
+
+    <p class="contact-description">
+        Tell us about your device and the problem you're facing.
+    </p>
+
+    <form class="booking-form" id="booking-form">
+
+        <div class="form-group">
+            <label for="customer-name">Your Name</label>
+            <input
+                type="text"
+                id="customer-name"
+                placeholder="Enter your name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="customer-phone">Phone Number</label>
+            <input
+                type="tel"
+                id="customer-phone"
+                placeholder="Enter 10-digit phone number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="device-type">Device Type</label>
+
+            <select id="device-type" required>
+                <option value="">Select your device</option>
+                <option value="Smartphone">Smartphone</option>
+                <option value="Tablet">Tablet</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="device-model">Device Model</label>
+            <input
+                type="text"
+                id="device-model"
+                placeholder="e.g. Samsung Galaxy S24"
+                required
+            >
+        </div>
+
+        <div class="form-group full-width">
+            <label for="problem-description">Describe Your Problem</label>
+
+            <textarea
+                id="problem-description"
+                rows="4"
+                placeholder="Tell us what's wrong with your device..."
+                required
+            ></textarea>
+        </div>
+
+        <button type="submit" class="primary-button">
+            Submit Repair Request
+        </button>
+
+       <div id="form-message" class="form-message" role="status" aria-live="polite">
+</div>
+
+</section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="#home" class="logo">Fix<span>Point.</span></a>
+        <p>Professional Device Repair.</p>
+        <p>&copy; 2026 FixPoint. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
