@@ -1,1128 +1,223 @@
-/* =========================
-   1. GLOBAL SETTINGS
-========================= */
+/* 1. Base */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #fff; color: #172033; font-family: Arial, sans-serif; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background-color: #ffffff;
-    color: #172033;
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-
-/* =========================
-   2. NAVIGATION BAR
-========================= */
-
-header {
-    width: 100%;
-    background-color: #ffffff;
-    border-bottom: 1px solid #eeeeee;
-}
-
+/* 2. Navigation */
+header { border-bottom: 1px solid #eee; }
 .navbar {
-    max-width: 1300px;
-    margin: auto;
-    padding: 20px 40px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    position: relative; z-index: 100; max-width: 1300px; margin: auto; padding: 20px 40px;
+    display: flex; justify-content: space-between; align-items: center; gap: 18px;
+    transition: box-shadow 0.3s;
 }
-
-.logo {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-
-.logo span {
-    color: #2563eb;
-}
-
-.nav-links {
-    display: flex;
-    gap: 35px;
-    list-style: none;
-}
-
-.nav-links a {
-    font-size: 15px;
-    font-weight: 600;
-    color: #475569;
-    transition: color 0.3s;
-}
-
-.nav-links a:hover {
-    color: #2563eb;
-}
-
-.nav-button {
-    background-color: #2563eb;
-    color: white;
-    padding: 12px 24px;
-    border-radius: 6px;
-    font-weight: 600;
-    transition: background-color 0.3s;
-}
-
-.nav-button:hover {
-    background-color: #1d4ed8;
-}
-
-
-/* =========================
-   3. HERO SECTION
-========================= */
-
-.hero {
-    max-width: 1300px;
-    margin: auto;
-    padding: 100px 40px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 50px;
-}
-
-.hero-content {
-    flex: 1;
-    max-width: 600px;
-}
-
-.hero-tag,
-.section-tag {
-    color: #2563eb;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 5vw, 68px);
-    line-height: 1.1;
-    letter-spacing: -2px;
-    margin-bottom: 25px;
-    color: #101828;
-}
-
-.hero-description {
-    font-size: 18px;
-    color: #64748b;
-    max-width: 470px;
-    margin-bottom: 35px;
-}
-
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.primary-button,
-.secondary-button {
-    display: inline-block;
-    padding: 15px 25px;
-    border-radius: 6px;
-    font-weight: 700;
-    transition: all 0.3s;
-}
-
-.primary-button {
-    background-color: #2563eb;
-    color: white;
-}
-
-.primary-button:hover {
-    background-color: #1d4ed8;
-    transform: translateY(-2px);
-}
-
-.secondary-button {
-    border: 1px solid #cbd5e1;
-    color: #172033;
-}
-
-.secondary-button:hover {
-    border-color: #2563eb;
-    color: #2563eb;
-}
-
-.hero-image {
-    flex: 1;
-    min-height: 430px;
-    border-radius: 12px;
-
-    background-image: url("assets/images/technician.png");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
-}
-
-
-/* =========================
-   4. TRUST SECTION
-========================= */
-
-.trust-section {
-    background-color: #f8fafc;
-    padding: 45px 40px;
-
-    display: flex;
-    justify-content: center;
-    gap: 100px;
-    flex-wrap: wrap;
-}
-
-.trust-section h3 {
-    font-size: 18px;
-    margin-bottom: 5px;
-}
-
-.trust-section p {
-    color: #64748b;
-    font-size: 14px;
-}
-
-
-/* =========================
-   5. SERVICES SECTION
-========================= */
-
-.services {
-    max-width: 1300px;
-    margin: auto;
-    padding: 110px 40px;
-    text-align: center;
-}
-
-.services h2,
-.how-it-works h2 {
-    font-size: 42px;
-    letter-spacing: -1px;
-    margin-bottom: 15px;
-}
-
-.services > p:not(.section-tag) {
-    color: #64748b;
-    margin-bottom: 50px;
-}
-
-.service-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-}
-
-.service-card {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 35px 22px;
-    text-align: left;
-    transition: all 0.3s;
-}
-
-.service-card:hover {
-    transform: translateY(-7px);
-    border-color: #2563eb;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
-}
-
-.service-card h3 {
-    font-size: 19px;
-    margin-bottom: 12px;
-}
-
-.service-card p {
-    color: #64748b;
-    font-size: 14px;
-}
-
-
-/* =========================
-   6. ABOUT SECTION
-========================= */
-
-.about {
-    background-color: #f8fafc;
-    padding: 100px 8%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 80px;
-}
-
-.about-image {
-    flex: 1;
-    min-height: 350px;
-    max-width: 550px;
-
-    background-image: url("assets/images/shop-interior.jpg");
-    background-size: cover;
-    background-position: center;
-    border-radius: 12px;
-}
-
-.about-content {
-    flex: 1;
-    max-width: 500px;
-}
-
-.about-content h2 {
-    font-size: 42px;
-    line-height: 1.2;
-    margin-bottom: 20px;
-}
-
-.about-content > p:not(.section-tag) {
-    color: #64748b;
-    font-size: 17px;
-}
-
-
-/* =========================
-   7. HOW IT WORKS
-========================= */
-
-.how-it-works {
-    padding: 110px 40px;
-    text-align: center;
-}
-
-.steps-container {
-    max-width: 1100px;
-    margin: 55px auto 0;
-
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-}
-
-.step {
-    padding: 30px;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-}
-
-.step h3 {
-    font-size: 21px;
-    margin-bottom: 12px;
-}
-
-.step p {
-    color: #64748b;
-}
-
-
-/* =========================
-   8. CONTACT SECTION
-========================= */
-
-.contact {
-    background-color: #172554;
-    color: white;
-    padding: 90px 25px;
-    text-align: center;
-}
-
-.contact .section-tag {
-    color: #93c5fd;
-}
-
-.contact h2 {
-    font-size: 42px;
-    margin-bottom: 15px;
-}
-
-.contact p:not(.section-tag) {
-    color: #cbd5e1;
-    margin-bottom: 30px;
-}
-
-
-/* =========================
-   9. FOOTER
-========================= */
-
-footer {
-    background-color: #0f172a;
-    color: white;
-    padding: 35px 20px;
-    text-align: center;
-}
-
-footer .logo {
-    display: inline-block;
-    margin-bottom: 12px;
-}
-
-footer p {
-    color: #94a3b8;
-    font-size: 14px;
-    margin-top: 5px;
-}
-
-
-/* =========================
-   10. RESPONSIVE DESIGN
-========================= */
-
-@media (max-width: 900px) {
-
-    .nav-links {
-        gap: 15px;
-    }
-
-    .hero {
-        padding: 70px 30px;
-    }
-
-    .service-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .trust-section {
-        gap: 35px;
-    }
-
-    .about {
-        gap: 35px;
-    }
-}
-
-
-@media (max-width: 650px) {
-
-    .navbar {
-        padding: 18px 20px;
-        flex-wrap: wrap;
-        gap: 18px;
-    }
-
-    .nav-links {
-        width: 100%;
-        justify-content: space-between;
-        order: 3;
-        gap: 10px;
-    }
-
-    .nav-links a {
-        font-size: 13px;
-    }
-
-    .nav-button {
-        padding: 10px 14px;
-        font-size: 13px;
-    }
-
-    .hero {
-        flex-direction: column;
-        padding: 65px 22px;
-    }
-
-    .hero h1 {
-        font-size: 44px;
-    }
-
-    .hero-image {
-        width: 100%;
-        min-height: 280px;
-    }
-
-    .trust-section {
-        flex-direction: column;
-        gap: 25px;
-        padding: 40px 25px;
-    }
-
-    .services {
-        padding: 75px 22px;
-    }
-
-    .services h2,
-    .how-it-works h2,
-    .about-content h2,
-    .contact h2 {
-        font-size: 32px;
-    }
-
-    .service-container {
-        grid-template-columns: 1fr;
-    }
-
-    .about {
-        flex-direction: column;
-        padding: 70px 22px;
-    }
-
-    .about-image {
-        width: 100%;
-        min-height: 260px;
-    }
-
-    .how-it-works {
-        padding: 75px 22px;
-    }
-
-    .steps-container {
-        grid-template-columns: 1fr;
-    }
-
-    .contact {
-        padding: 70px 22px;
-    }
-}
-/* =========================
-   INTERACTIVE NAVIGATION
-========================= */
-
-.navbar {
-    position: relative;
-    z-index: 100;
-}
-
-.nav-links {
-    align-items: center;
-}
-
+.navbar.scrolled { box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08); }
+.logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+.logo span { color: #2563eb; }
+.nav-links { display: flex; align-items: center; gap: 10px; list-style: none; }
 .nav-link {
-    position: relative;
-    display: block;
-    padding: 9px 16px;
-    border-radius: 30px;
-    transition: 0.3s ease;
+    display: block; padding: 9px 16px; border-radius: 30px;
+    color: #475569; font-size: 15px; font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
 }
+.nav-link:hover, .nav-link.active { background: #eff6ff; color: #2563eb; }
+.nav-actions { display: flex; align-items: center; gap: 18px; }
 
-.nav-link:hover,
-.nav-link.active {
-    background: #eff6ff;
-    color: #2563eb;
-}
-
-/* SEARCH */
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-/* PREMIUM SEARCH ANIMATION */
-
+/* 3. Search */
 .search-box {
-    display: flex;
-    align-items: center;
-    background: #f1f5f9;
-    border-radius: 30px;
-    padding: 5px;
-
-    width: 42px;
-    overflow: hidden;
-
-    transition:
-        width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.3s ease,
-        box-shadow 0.3s ease;
+    display: flex; align-items: center; width: 42px; height: 42px; padding: 5px;
+    overflow: hidden; border-radius: 30px; background: #f1f5f9;
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, box-shadow 0.3s;
 }
-
-.search-box.open {
-    width: 240px;
-    background: #ffffff;
-    box-shadow: 0 0 0 1px #dbeafe;
-}
-
+.search-box.open { width: min(240px, 48vw); background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.search-box:focus-within { box-shadow: 0 0 0 2px #2563eb; }
 .search-box input {
-    width: 0;
-    min-width: 0;
-    flex: 1;
-
-    border: none;
-    outline: none;
-    background: transparent;
-
-    opacity: 0;
-    padding: 0;
-
-    transition:
-        opacity 0.25s ease,
-        padding 0.35s ease;
+    flex: 1; width: 0; min-width: 0; border: 0; outline: 0; background: transparent;
+    opacity: 0; visibility: hidden; transition: opacity 0.3s, padding 0.4s;
 }
-
-.search-box.open input {
-    width: 100%;
-    opacity: 1;
-    padding: 8px 12px;
-}
-
+.search-box.open input { padding: 8px 10px; opacity: 1; visibility: visible; }
 .search-box button {
-    flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-
-    border: none;
-    border-radius: 50%;
-    background: transparent;
-
-    cursor: pointer;
-    transition: transform 0.3s ease;
+    flex-shrink: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 50%; background: transparent; font-size: 17px; cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
 }
+.search-box button:hover { background: #e2e8f0; }
+.search-box.open button { transform: rotate(90deg); }
 
-.search-box.open button {
-    transform: rotate(90deg);
+/* 4. Menu button */
+.menu-toggle { display: none; padding: 12px; border: 0; border-radius: 8px; background: #eff6ff; cursor: pointer; }
+.menu-toggle span { display: block; width: 20px; height: 2px; margin: 5px 0; background: #172033; }
+
+/* 5. Buttons */
+.primary-button, .secondary-button, .nav-button {
+    display: inline-block; border-radius: 6px; font-weight: 700;
+    transition: translate 0.2s, scale 0.2s, box-shadow 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s;
 }
-
-.search-box button:hover {
-    background: #e2e8f0;
+.primary-button, .secondary-button { padding: 15px 25px; }
+.nav-button { padding: 12px 24px; }
+.primary-button, .nav-button { background: #2563eb; color: #fff; }
+.primary-button:hover, .nav-button:hover { background: #1d4ed8; }
+.secondary-button { border: 1px solid #cbd5e1; }
+.secondary-button:hover { border-color: #2563eb; color: #2563eb; }
+@media (hover: hover) {
+    .primary-button:hover, .secondary-button:hover, .nav-button:hover { translate: 0 -3px; }
 }
+.primary-button:active, .nav-button:active { scale: 0.96; }
 
-.search-box button {
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    padding: 9px;
-    font-size: 17px;
-}
+/* 6. Hero */
+.hero { max-width: 1300px; margin: auto; padding: 100px 40px; display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+.hero-content { flex: 1; max-width: 600px; }
+.hero-tag, .section-tag { margin-bottom: 20px; color: #2563eb; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+.hero h1 { margin-bottom: 25px; color: #101828; font-size: clamp(42px, 5vw, 68px); line-height: 1.1; letter-spacing: -2px; }
+.hero-description { max-width: 470px; margin-bottom: 35px; color: #64748b; font-size: 18px; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 15px; }
+.hero-image { flex: 1; min-height: 430px; border-radius: 12px; background: url("assets/images/technician.png") center / contain no-repeat; }
 
-/* MOBILE MENU BUTTON */
+/* 7. Trust */
+.trust-section { display: flex; flex-wrap: wrap; justify-content: center; gap: 100px; padding: 45px 40px; background: #f8fafc; }
+.trust-section h3 { margin-bottom: 5px; font-size: 18px; }
+.trust-section p { color: #64748b; font-size: 14px; }
 
-.menu-toggle {
-    display: none;
-    border: none;
-    background: #eff6ff;
-    border-radius: 8px;
-    padding: 12px;
-    cursor: pointer;
-}
-
-.menu-toggle span {
-    display: block;
-    width: 20px;
-    height: 2px;
-    background: #172033;
-    margin: 5px 0;
-    transition: 0.3s;
-}
-
-/* MOBILE NAVIGATION */
-
-@media (max-width: 650px) {
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav-links {
-        position: absolute;
-        top: calc(100% + 10px);
-        right: 20px;
-        width: 220px;
-
-        background: white;
-        padding: 15px;
-        border-radius: 14px;
-
-        box-shadow: 0 15px 40px rgba(0,0,0,0.12);
-
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-
-        transform: scale(0.85);
-        transform-origin: top right;
-        opacity: 0;
-        visibility: hidden;
-
-        transition: 0.25s ease;
-    }
-
-    .nav-links.menu-open {
-        transform: scale(1);
-        opacity: 1;
-        visibility: visible;
-    }
-
-    .nav-button {
-        display: none;
-    }
-
-    .nav-actions {
-        gap: 10px;
-    }
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-    .nav-links,
-    .search-box input,
-    .nav-link {
-        transition: none;
-    }
-}
-/* =========================
-   SMOOTH SEARCH BAR
-========================= */
-
-.search-box {
-    display: flex;
-    align-items: center;
-    width: 42px;
-    height: 42px;
-    padding: 5px;
-    overflow: hidden;
-    border-radius: 30px;
-    background: #f1f5f9;
-    transition:
-        width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-        background 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-.search-box.open {
-    width: 240px;
-    background: #ffffff;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-}
-
-.search-box input {
-    flex: 1;
-    min-width: 0;
-    width: 0;
-    padding: 0;
-    border: none;
-    outline: none;
-    background: transparent;
-    opacity: 0;
-    transition:
-        opacity 0.3s ease,
-        padding 0.4s ease;
-}
-
-.search-box.open input {
-    opacity: 1;
-    padding: 8px 10px;
-}
-
-.search-box button {
-    flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-    transition:
-        transform 0.3s ease,
-        background 0.3s ease;
-}
-
-.search-box.open button {
-    transform: rotate(90deg);
-}
-
-.search-box button:hover {
-    background: #e2e8f0;
-}
-/* =========================
-   MAGNETIC BUTTONS
-========================= */
-
-.primary-button,
-.nav-button,
-.secondary-button {
-    transition: translate 0.2s ease, box-shadow 0.3s ease;
-}
-
-.primary-button:hover,
-.nav-button:hover,
-.secondary-button:hover {
-    translate: 0 -3px;
-}
-
-@media (hover: none) {
-    .primary-button,
-    .nav-button,
-    .secondary-button {
-        translate: none;
-    }
-}
-
-/* =========================
-   3D SERVICE CARD TILT
-========================= */
-
+/* 8. Services */
+.services { max-width: 1300px; margin: auto; padding: 110px 40px; text-align: center; }
+.services h2, .how-it-works h2 { margin-bottom: 15px; font-size: 42px; letter-spacing: -1px; }
+.services > p:not(.section-tag) { margin-bottom: 50px; color: #64748b; }
+.service-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .service-card {
-    perspective: 900px;
-    transform:
-        perspective(900px)
-        rotateX(var(--tilt-x, 0deg))
-        rotateY(var(--tilt-y, 0deg));
-
-    transition: transform 0.2s ease;
-    will-change: transform;
+    padding: 35px 22px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; text-align: left;
+    transform: perspective(900px) translateY(var(--lift, 0px)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.2s, border-color 0.3s, box-shadow 0.3s;
 }
-/* =========================
-   SMOOTH SCROLLING
-========================= */
+.service-card:hover { border-color: #2563eb; box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+@media (hover: hover) { .service-card:hover { --lift: -7px; } }
+.service-card h3 { margin-bottom: 12px; font-size: 19px; }
+.service-card p { color: #64748b; font-size: 14px; }
 
-html {
-    scroll-behavior: smooth;
+/* 9. About */
+.about { display: flex; align-items: center; justify-content: center; gap: 80px; padding: 100px 8%; background: #f8fafc; }
+.about-image { flex: 1; max-width: 550px; min-height: 350px; border-radius: 12px; background: url("assets/images/shop-interior.jpg") center / cover; }
+.about-content { flex: 1; max-width: 500px; }
+.about-content h2 { margin-bottom: 20px; font-size: 42px; line-height: 1.2; }
+.about-content > p:not(.section-tag) { color: #64748b; font-size: 17px; }
+
+/* 10. How it works */
+.how-it-works { padding: 110px 40px; text-align: center; }
+.steps-container { max-width: 1100px; margin: 55px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.step { padding: 30px; border: 1px solid #e2e8f0; border-radius: 10px; }
+.step h3 { margin-bottom: 12px; font-size: 21px; }
+.step p { color: #64748b; }
+
+/* 11. Contact and form */
+.contact { padding: 100px 8%; background: #f8fafc; text-align: center; }
+.contact .section-tag { color: #1d4ed8; }
+.contact h2 { margin-bottom: 15px; color: #0f172a; font-size: clamp(30px, 4vw, 44px); }
+.contact-description { margin: 15px 0 40px; color: #475569; }
+.demo-notice {
+    max-width: 700px; margin: 0 auto 25px; padding: 16px 20px; text-align: left; font-size: 14px;
+    color: #1e3a8a; background: #eff6ff; border: 1px solid #93c5fd; border-left: 4px solid #2563eb; border-radius: 10px;
 }
-
-/* Prevent navbar from covering section headings */
-section {
-    scroll-margin-top: 90px;
-}
-
-/* =========================
-   BUTTON CLICK FEEDBACK
-========================= */
-
-.primary-button,
-.nav-button {
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        background 0.25s ease;
-}
-
-.primary-button:active,
-.nav-button:active {
-    transform: scale(0.96);
-}
-/* ===============================
-   SMOOTH PAGE NAVIGATION
-=============================== */
-
-html {
-    scroll-behavior: smooth !important;
-    scroll-padding-top: 90px;
-}
-
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto !important;
-    }
-}
-/* ===============================
-   REPAIR BOOKING FORM
-=============================== */
-
-.contact {
-    padding: 100px 8%;
-    text-align: center;
-}
-
-.contact-description {
-    margin: 15px 0 40px;
-    color: #64748b;
-}
-
 .booking-form {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 35px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-    text-align: left;
-    background: #ffffff;
-    border-radius: 18px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 700px; margin: 0 auto; padding: 35px;
+    text-align: left; background: #fff; border-radius: 18px; box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+}
+.form-group { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.form-group label { color: #1e293b; font-size: 14px; font-weight: 600; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 13px 15px; font: inherit; font-size: 16px;
+    border: 1px solid #7c8ba1; border-radius: 9px; background: #f8fafc;
+}
+.form-group textarea { resize: vertical; }
+.full-width, .booking-form button, #form-message { grid-column: 1 / -1; }
+.booking-form button { justify-self: center; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.booking-form button:disabled { opacity: 0.65; cursor: not-allowed; }
+#form-message { font-size: 14px; text-align: center; overflow-wrap: anywhere; }
+.form-message.error { color: #b91c1c; }
+.confirmation-icon { color: #166534; font-size: 32px; }
+.confirmation-title { color: #166534; font-size: 22px; font-weight: 700; }
+.confirmation-text { color: #334155; }
+.confirmation-details-heading { margin: 25px 0 12px; color: #166534; font-size: 16px; }
+.confirmation-details { padding: 18px; border: 1px solid #bbf7d0; border-radius: 12px; text-align: left; }
+.confirmation-details p { margin: 10px 0; color: #334155; }
+.confirmation-details strong { color: #166534; }
+.confirmation-note { margin-top: 20px; padding: 14px; color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; }
+
+/* 12. Footer */
+footer { padding: 35px 20px; color: #fff; background: #0f172a; text-align: center; }
+footer .logo { display: inline-block; margin-bottom: 12px; }
+footer p { margin-top: 5px; color: #94a3b8; font-size: 14px; }
+
+/* 13. Scroll reveal (classes are added by script.js) */
+@media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; translate: 0 24px; transition: opacity 0.6s, translate 0.6s; }
+    .reveal.visible { opacity: 1; translate: none; }
 }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.form-group label {
-    font-size: 14px;
-    font-weight: 600;
-    color: #1e293b;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 13px 15px;
-    border: 1px solid #e2e8f0;
-    border-radius: 9px;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    background: #f8fafc;
-    transition: border 0.3s ease, box-shadow 0.3s ease;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-}
-
-.form-group textarea {
-    resize: vertical;
-}
-
-.full-width {
-    grid-column: 1 / -1;
-}
-
-.booking-form button {
-    grid-column: 1 / -1;
-    justify-self: center;
-    padding: 14px 28px;
-    border: none;
-    cursor: pointer;
-}
-
-#form-message {
-    grid-column: 1 / -1;
-    text-align: center;
-    font-size: 14px;
-}
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 600px) {
-
-    .booking-form {
-        grid-template-columns: 1fr;
-        padding: 22px;
-    }
-
-    .full-width {
-        grid-column: auto;
-    }
-
-    .booking-form button,
-    #form-message {
-        grid-column: auto;
-    }
-
-}
-/* =================================
-   BOOKING FORM
-================================= */
-
-.contact {
-    padding: 100px 8%;
-    text-align: center;
-    background: #f8fafc;
-}
-
-.contact h2 {
-    font-size: clamp(30px, 4vw, 44px);
-    margin-bottom: 15px;
-    color: #0f172a;
-}
-
-.contact-description {
-    margin: 15px 0 40px;
-    color: #64748b;
-}
-
-.booking-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 35px;
-    text-align: left;
-    background: #ffffff;
-    border-radius: 18px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.form-group label {
-    font-size: 14px;
-    font-weight: 600;
-    color: #1e293b;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 13px 15px;
-    border: 1px solid #e2e8f0;
-    border-radius: 9px;
-    font-family: inherit;
-    font-size: 14px;
-    background: #f8fafc;
-}
-
-.form-group textarea {
-    resize: vertical;
-}
-
-.full-width {
-    grid-column: 1 / -1;
-}
-
-.booking-form button {
-    grid-column: 1 / -1;
-    justify-self: center;
-    border: none;
-    cursor: pointer;
-}
-
-#form-message {
-    grid-column: 1 / -1;
-    text-align: center;
-}
-
-@media (max-width: 600px) {
-    .booking-form {
-        grid-template-columns: 1fr;
-        padding: 22px;
-    }
-
-    .full-width,
-    .booking-form button,
-    #form-message {
-        grid-column: auto;
-    }
-}
-/* SUCCESS ANIMATION OVERLAY */
-
+/* 14. Success animation
+   0-0.45s circle, 0.45-1.15s tick, 1.15-2.65s ripples, 2.7-3.1s fade out */
 .success-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(15, 23, 42, 0.45);
-    animation: overlayFade 1.5s ease forwards;
+    position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+    overflow: hidden; pointer-events: none; background: rgba(15,23,42,0.5);
 }
-
-.success-check {
-    width: 130px;
-    height: 130px;
-    border-radius: 50%;
-    background: #16a34a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 15px 50px rgba(22, 163, 74, 0.3);
-    animation: checkPop 1.5s ease forwards;
-}
-
-.success-check svg {
-    width: 75px;
-    height: 75px;
-}
-
+.success-badge { position: relative; width: 110px; height: 110px; }
+.success-check, .ripple { position: absolute; inset: 0; border-radius: 50%; }
+.success-check { display: grid; place-items: center; background: #16a34a; }
+.success-check svg { width: 70px; height: 70px; }
 .success-check path {
-    fill: none;
-    stroke: white;
-    stroke-width: 7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 100;
-    stroke-dashoffset: 100;
-    animation: drawCheck 0.6s ease 0.25s forwards;
+    fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 100 110; stroke-dashoffset: 0;
 }
+.ripple { border: 3px solid #4ade80; box-shadow: 0 0 18px #4ade80; opacity: 0; }
 
-@keyframes drawCheck {
-    to {
-        stroke-dashoffset: 0;
-    }
+@media (prefers-reduced-motion: no-preference) {
+    .success-overlay { animation: overlayIn 0.2s both, overlayOut 0.4s 2.7s forwards; }
+    .success-check { animation: circlePop 0.45s ease-out both; }
+    .success-check path { animation: drawTick 0.7s 0.45s ease-in-out both; }
+    .ripple { animation: ripple 1s 1.15s ease-out forwards; }
+    .ripple:nth-child(2) { animation-delay: 1.4s; }
+    .ripple:nth-child(3) { animation-delay: 1.65s; }
 }
+/* Reduced motion: a still tick with one still ring */
+@media (prefers-reduced-motion: reduce) {
+    .ripple:first-child { opacity: 1; scale: 1.25; }
+}
+@keyframes overlayIn { from { opacity: 0; } }
+@keyframes overlayOut { to { opacity: 0; } }
+@keyframes circlePop { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes drawTick { from { stroke-dashoffset: 105; } to { stroke-dashoffset: 0; } }
+@keyframes ripple { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
 
-@keyframes checkPop {
-    0% {
-        transform: scale(0);
-        opacity: 0;
-    }
-    25% {
-        transform: scale(1.15);
-        opacity: 1;
-    }
-    40% {
-        transform: scale(1);
-    }
-    80% {
-        transform: scale(1);
-        opacity: 1;
-    }
-    100% {
-        transform: scale(0.8);
-        opacity: 0;
-    }
+/* 15. Responsive */
+@media (max-width: 900px) {
+    .navbar { flex-wrap: wrap; padding-inline: 24px; }
+    .nav-link { padding-inline: 10px; }
+    .hero { padding: 70px 30px; }
+    .service-container { grid-template-columns: repeat(2, 1fr); }
+    .trust-section, .about { gap: 35px; }
 }
-
-@keyframes overlayFade {
-    0%, 70% {
-        opacity: 1;
+@media (max-width: 650px) {
+    .navbar { padding: 18px 20px; }
+    .nav-actions { gap: 10px; }
+    .nav-button { display: none; }
+    .menu-toggle { display: block; }
+    .nav-links {
+        position: absolute; top: calc(100% + 10px); right: 20px; width: 220px; padding: 15px;
+        flex-direction: column; align-items: stretch; gap: 8px; background: #fff; border-radius: 14px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.12); opacity: 0; visibility: hidden;
+        transform: scale(0.85); transform-origin: top right;
+        transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
     }
-    100% {
-        opacity: 0;
-        visibility: hidden;
-    }
+    .nav-links.menu-open { opacity: 1; visibility: visible; transform: none; }
+    .hero, .about { flex-direction: column; }
+    .hero { padding: 65px 22px; }
+    .hero h1 { font-size: clamp(34px, 11vw, 44px); }
+    .hero-image, .about-image { flex: none; width: 100%; min-height: 280px; }
+    .trust-section { flex-direction: column; gap: 25px; padding: 40px 25px; }
+    .services, .how-it-works, .about, .contact { padding: 70px 22px; }
+    .services h2, .how-it-works h2, .about-content h2 { font-size: 32px; }
+    .service-container, .steps-container, .booking-form { grid-template-columns: 1fr; }
+    .booking-form { padding: 22px; }
 }
-.confirmation-details-heading {
-    margin: 25px 0 12px;
-    font-size: 16px;
-    color: #166534;
-}
-
-.confirmation-details {
-    padding: 18px;
-    background: rgba(255, 255, 255, 0.7);
-    border: 1px solid #bbf7d0;
-    border-radius: 12px;
-}
-
-.confirmation-details p {
-    margin: 10px 0;
-    color: #334155;
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-.confirmation-details strong {
-    color: #166534;
-}
-.booking-form button:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-    transform: none;
+@media (prefers-reduced-motion: reduce) {
+    .nav-links, .search-box input, .nav-link { transition: none; }
 }
